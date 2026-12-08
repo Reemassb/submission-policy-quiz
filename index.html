@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission Policy Quiz — Physics</title>
+<style>
+  :root {
+    --ink: #1a1a1a; --muted: #5c5c5c; --line: #d9d9d9; --bg: #f6f6f4; --card: #ffffff;
+    --accent: #1f4e79; --ok: #1e7a3a; --ok-bg: #eaf5ee; --bad: #b3261e; --bad-bg: #fbecea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { margin-bottom: 20px; }
+  header .eyebrow { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  header h1 { font-size: 24px; margin: 2px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .hidden { display: none !important; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  input[type=text] { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #bdbdbd; border-radius: 8px; }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 12px 18px; cursor: pointer;
+           background: var(--accent); color: #fff; min-height: 46px; }
+  button:disabled { background: #a9b6c3; cursor: not-allowed; }
+  button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .note { font-size: 14px; color: var(--muted); }
+  .err { color: var(--bad); font-size: 14px; margin-top: 8px; min-height: 1em; }
+  ul.rules { padding-left: 20px; margin: 10px 0 0; }
+  ul.rules li { margin-bottom: 4px; }
+
+  .progress { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+  .question { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: #fff; color: var(--ink);
+         border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-weight: 400; min-height: 0; }
+  .opt .letter { flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1.5px solid #9e9e9e; display: grid; place-items: center;
+                 font-size: 13px; font-weight: 700; color: var(--muted); }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { background: #fff; color: var(--ink); }
+  .opt.selected { border-color: var(--accent); background: #eef3f8; }
+  .opt.selected .letter { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .feedback { border-radius: 10px; padding: 12px 14px; margin-top: 6px; font-size: 15px; }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+  .feedback.bad { background: var(--bad-bg); color: var(--bad); }
+  .feedback .why { color: var(--ink); display: block; margin-top: 4px; }
+
+  .score { font-size: 40px; font-weight: 800; margin: 4px 0; }
+  .review { margin-top: 16px; }
+  .review div { border-left: 3px solid var(--bad); padding: 6px 0 6px 12px; margin-bottom: 10px; font-size: 15px; }
+
+  .cert { border: 3px solid var(--ok); border-radius: 14px; padding: 24px; text-align: center; background: #fff; }
+  .cert .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 30px;
+                display: grid; place-items: center; margin: 0 auto 10px; }
+  .cert h2 { margin: 0; font-size: 22px; color: var(--ok); letter-spacing: .04em; }
+  .cert .who { font-size: 22px; font-weight: 700; margin: 14px 0 2px; }
+  .cert dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 4px 14px; margin: 14px 0 0; font-size: 15px; }
+  .cert dt { color: var(--muted); text-align: right; }
+  .cert dd { margin: 0; text-align: left; font-weight: 600; }
+  .shot { margin-top: 16px; padding: 12px 14px; border: 1px dashed var(--accent); border-radius: 10px; font-size: 15px; }
+  footer { margin-top: 18px; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Grade 12 Physics &amp; IB Physics SL · Ms. Reema Hassouna · ACA</div>
+    <h1>Submission Policy Quiz</h1>
+  </header>
+
+  <!-- Start -->
+  <section id="start" class="card">
+    <p style="margin-top:0">Ten questions on the submission policy. You need <strong>10/10</strong> to finish. If you miss any, you will see which rules to review, and you can try again with the questions in a new order.</p>
+    <p class="note" style="margin-bottom:0">Quick reminder of the four rules:</p>
+    <ul class="rules note">
+      <li>One PDF file — pages in order, upright, all included.</li>
+      <li>Solve on the original worksheet from Edunation.</li>
+      <li>Worksheets handwritten; typed reports need handwritten working in the same PDF (−10% if not).</li>
+      <li>Deductions add together and are taken off after marking.</li>
+    </ul>
+    <label for="name">Full name</label>
+    <input id="name" type="text" autocomplete="name" placeholder="e.g. Sara Al-Ahmad">
+    <label for="cls">Class / section</label>
+    <input id="cls" type="text" placeholder="e.g. 12C or IB SL">
+    <div class="err" id="startErr"></div>
+    <div class="actions"><button id="startBtn">Start quiz</button></div>
+  </section>
+
+  <!-- Question -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><span id="qnum"></span><span id="attemptLbl"></span></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <p class="question" id="qtext"></p>
+    <div id="opts"></div>
+    <div id="fb" class="feedback hidden"></div>
+    <div class="actions">
+      <button id="checkBtn" disabled>Check answer</button>
+      <button id="nextBtn" class="hidden">Next</button>
+    </div>
+  </section>
+
+  <!-- Result: not yet 10/10 -->
+  <section id="retry" class="card hidden">
+    <div class="note">Your score</div>
+    <div class="score" id="retryScore"></div>
+    <p>You need 10/10 to complete the quiz. Review these rules, then try again — the questions and answers will be in a new order.</p>
+    <div class="review" id="reviewList"></div>
+    <div class="actions"><button id="retryBtn">Try again</button></div>
+  </section>
+
+  <!-- Result: complete -->
+  <section id="done" class="hidden">
+    <div class="cert">
+      <div class="tick">✓</div>
+      <h2>QUIZ COMPLETED</h2>
+      <div class="who" id="certName"></div>
+      <div class="note">Submission Policy · Physics</div>
+      <dl>
+        <dt>Class</dt><dd id="certClass"></dd>
+        <dt>Score</dt><dd>10 / 10</dd>
+        <dt>Attempts</dt><dd id="certAttempts"></dd>
+        <dt>Completed</dt><dd id="certTime"></dd>
+      </dl>
+    </div>
+    <div class="shot"><strong>Download your result PDF</strong> and upload it to the Edunation assignment for this quiz.
+      <div class="actions" style="margin-top:12px"><button id="pdfBtn">Download result PDF</button></div>
+      <div class="note" id="pdfNote" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <footer>PhysicsFlow · American Creativity Academy</footer>
+</main>
+
+<script>
+const QUESTIONS = [
+  { q: "Which file should you upload to Edunation for a worksheet?",
+    a: "One PDF file containing all the pages",
+    w: ["Photos of each page", "A Word file with photos of the pages pasted in", "A separate PDF for each page"],
+    why: "Rule 1: submit one PDF file for each task." },
+  { q: "A student solves the homework by hand in their notebook, scans the pages into one PDF and uploads it. What happens?",
+    a: "5% is deducted",
+    w: ["It is accepted with no deduction", "It is returned as incomplete", "10% is deducted"],
+    why: "The format is correct, but the work is not on the original worksheet (Rule 2): −5%." },
+  { q: "A student types a lab report. What must also be in the same PDF?",
+    a: "Their handwritten raw data, calculations or notes",
+    w: ["Nothing else is needed", "A cover page with the title", "Printed graphs only"],
+    why: "Rule 3: typed reports must include the handwritten working in the same PDF, or 10% is deducted." },
+  { q: "A student types the answers to a worksheet on a computer. What happens?",
+    a: "10% is deducted",
+    w: ["5% is deducted", "It is accepted with no deduction", "It is not marked"],
+    why: "Rule 3: typed instead of handwritten: −10%." },
+  { q: "A student solves the worksheet by hand on the original worksheet, then uploads four separate phone photos. What is the deduction?",
+    a: "5%",
+    w: ["No deduction", "10%", "The work is not marked"],
+    why: "The work is on the worksheet, but separate photos are the wrong format (Rule 1): −5%." },
+  { q: "Which of these counts as handwritten work?",
+    a: "Answers written with a stylus on the worksheet on a tablet",
+    w: ["Answers typed in a handwriting-style font", "Answers dictated to a phone and converted to text", "Answers typed and then printed"],
+    why: "Rule 3: handwritten means on paper or with a stylus." },
+  { q: "Part of a page in your PDF cannot be read. What happens to that work?",
+    a: "It is not marked",
+    w: ["5% is deducted", "The teacher guesses what it says", "It receives full marks"],
+    why: "Rule 1: anything that cannot be read is not marked." },
+  { q: "A student writes the answers on plain paper, puts photos of the pages into a Word file and uploads it. What is the total deduction?",
+    a: "10%",
+    w: ["5%", "No deduction", "15%"],
+    why: "Wrong format (−5%) plus not on the original worksheet (−5%) = −10% (Rule 4)." },
+  { q: "When are the deductions applied?",
+    a: "After marking, and they add together",
+    w: ["Before marking, and only the largest one counts", "Before marking, and they add together", "After marking, and only the largest one counts"],
+    why: "Rule 4: deductions are cumulative and are taken off after marking." },
+  { q: "Which check should you make before uploading?",
+    a: "That the pages are in order, the right way up and all included",
+    w: ["That the file name has your class in it", "That the PDF is under 1 MB", "That each page is a separate file"],
+    why: "Rule 1: pages in order, upright and complete." },
+];
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const show = id => ["start", "quiz", "retry", "done"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+
+let student = { name: "", cls: "" }, attempt = 0, order = [], idx = 0, score = 0, missed = [], picked = null, current = null;
+
+function startAttempt() {
+  attempt++;
+  order = shuffle(QUESTIONS);
+  idx = 0; score = 0; missed = [];
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = order[idx];
+  current = { item, options: shuffle([item.a, ...item.w]) };
+  picked = null;
+  $("qnum").textContent = `Question ${idx + 1} of ${order.length}`;
+  $("attemptLbl").textContent = attempt > 1 ? `Attempt ${attempt}` : "";
+  $("barFill").style.width = `${(idx / order.length) * 100}%`;
+  $("qtext").textContent = item.q;
+  const box = $("opts"); box.innerHTML = "";
+  current.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.innerHTML = `<span class="letter">${"ABCD"[i]}</span><span></span>`;
+    b.lastChild.textContent = text;
+    b.addEventListener("click", () => {
+      picked = i;
+      box.querySelectorAll(".opt").forEach((o, k) => o.classList.toggle("selected", k === i));
+      $("checkBtn").disabled = false;
+    });
+    box.appendChild(b);
+  });
+  $("fb").className = "feedback hidden";
+  $("checkBtn").disabled = true;
+  $("checkBtn").classList.remove("hidden");
+  $("nextBtn").classList.add("hidden");
+}
+
+function check() {
+  if (picked === null) return;
+  const { item, options } = current;
+  const right = options[picked] === item.a;
+  const buttons = $("opts").querySelectorAll(".opt");
+  buttons.forEach((b, k) => {
+    b.disabled = true; b.classList.remove("selected");
+    if (options[k] === item.a) b.classList.add("correct");
+    else if (k === picked) b.classList.add("wrong");
+  });
+  if (right) score++; else missed.push(item);
+  const fb = $("fb");
+  fb.className = "feedback " + (right ? "ok" : "bad");
+  fb.innerHTML = `<strong>${right ? "Correct." : "Not quite."}</strong><span class="why"></span>`;
+  fb.querySelector(".why").textContent = item.why;
+  $("checkBtn").classList.add("hidden");
+  const next = $("nextBtn");
+  next.textContent = idx === order.length - 1 ? "See result" : "Next";
+  next.classList.remove("hidden");
+  next.focus();
+}
+
+function next() {
+  idx++;
+  if (idx < order.length) return renderQuestion();
+  $("barFill").style.width = "100%";
+  if (score === order.length) return finish();
+  $("retryScore").textContent = `${score} / ${order.length}`;
+  const list = $("reviewList"); list.innerHTML = "";
+  missed.forEach(m => { const d = document.createElement("div"); d.textContent = m.why; list.appendChild(d); });
+  show("retry");
+}
+
+function finish() {
+  $("certName").textContent = student.name;
+  $("certClass").textContent = student.cls;
+  $("certAttempts").textContent = attempt;
+  completedAt = new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  $("certTime").textContent = completedAt;
+  show("done");
+  window.scrollTo(0, 0);
+}
+
+let completedAt = null;
+
+// Draws the result on a canvas (handles Arabic or English names), then wraps it in a one-page A4 PDF.
+function drawResult() {
+  const W = 1240, H = 1754, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const F = 'Arial, "Segoe UI", Tahoma, sans-serif';
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#1a1a1a";
+
+  g.font = `25px ${F}`; g.fillStyle = "#5c5c5c";
+  g.fillText("Grade 12 Physics & IB Physics SL  ·  Ms. Reema Hassouna  ·  American Creativity Academy", W / 2, 150);
+  g.font = `bold 60px ${F}`; g.fillStyle = "#1a1a1a";
+  g.fillText("Submission Policy Quiz", W / 2, 235);
+  g.fillText("Result", W / 2, 305);
+
+  // certificate frame
+  const x = 140, y = 380, w = W - 280, h = 900;
+  g.lineWidth = 6; g.strokeStyle = "#1e7a3a";
+  g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 28) : g.rect(x, y, w, h); g.stroke();
+
+  // tick
+  g.fillStyle = "#1e7a3a"; g.beginPath(); g.arc(W / 2, y + 130, 62, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#fff"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(W / 2 - 28, y + 132); g.lineTo(W / 2 - 6, y + 155); g.lineTo(W / 2 + 32, y + 105); g.stroke();
+
+  g.fillStyle = "#1e7a3a"; g.font = `bold 52px ${F}`;
+  g.fillText("QUIZ COMPLETED", W / 2, y + 285);
+
+  g.fillStyle = "#1a1a1a"; g.font = `bold 58px ${F}`;
+  let nameSize = 58;
+  while (g.measureText(student.name).width > w - 120 && nameSize > 30) { nameSize -= 2; g.font = `bold ${nameSize}px ${F}`; }
+  g.fillText(student.name, W / 2, y + 400);
+
+  const rows = [["Class", student.cls], ["Score", "10 / 10"], ["Attempts", String(attempt)], ["Completed", completedAt]];
+  rows.forEach(([k, v], i) => {
+    const ry = y + 520 + i * 80;
+    g.textAlign = "right"; g.font = `36px ${F}`; g.fillStyle = "#5c5c5c"; g.fillText(k, W / 2 - 24, ry);
+    g.textAlign = "left"; g.font = `bold 36px ${F}`; g.fillStyle = "#1a1a1a"; g.fillText(v, W / 2 + 24, ry);
+  });
+
+  g.textAlign = "center"; g.font = `32px ${F}`; g.fillStyle = "#1a1a1a";
+  g.fillText("I have read the submission policy and answered every question correctly.", W / 2, 1400);
+  g.font = `28px ${F}`; g.fillStyle = "#5c5c5c";
+  g.fillText("Rules: one PDF file  ·  original worksheet  ·  handwritten work  ·  deductions add together", W / 2, 1460);
+  g.fillText("Generated by the Submission Policy Quiz  ·  PhysicsFlow", W / 2, 1620);
+  return c;
+}
+
+function makePdf(canvas) {
+  const b64 = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+  const bin = atob(b64), jpg = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+  const pw = 595.28, ph = 841.89;
+  const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  const ascii = t => t.replace(/[^\x20-\x7E]/g, "?").replace(/[()\\]/g, m => "\\" + m);
+  const objs = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`,
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    null, // image
+    `<< /Title (Submission Policy Quiz - ${ascii(student.name)}) /Author (${ascii(student.name)}) /Subject (Submission Policy Quiz result) >>`,
+  ];
+  const enc = new TextEncoder(), parts = [], offsets = [];
+  let len = 0;
+  const push = p => { const u = typeof p === "string" ? enc.encode(p) : p; parts.push(u); len += u.length; };
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n".replace(/[\u0080-ÿ]/g, "")); // header (ASCII-safe)
+  objs.forEach((o, i) => {
+    offsets.push(len);
+    if (o !== null) { push(`${i + 1} 0 obj\n${o}\nendobj\n`); return; }
+    push(`${i + 1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+    push(jpg);
+    push("\nendstream\nendobj\n");
+  });
+  const xref = len;
+  let x = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  offsets.forEach(o => { x += String(o).padStart(10, "0") + " 00000 n \n"; });
+  x += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  push(x);
+  return new Blob(parts, { type: "application/pdf" });
+}
+
+function downloadPdf() {
+  const blob = makePdf(drawResult());
+  const safe = student.name.replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "_") || "student";
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `Submission_Policy_Quiz_${safe}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  $("pdfNote").textContent = "Saved. On a phone, look in Downloads or Files. If nothing appears, tap the button again.";
+}
+
+$("startBtn").addEventListener("click", () => {
+  const name = $("name").value.trim(), cls = $("cls").value.trim();
+  if (name.split(/\s+/).length < 2) { $("startErr").textContent = "Enter your full name (first and last name)."; return; }
+  if (!cls) { $("startErr").textContent = "Enter your class or section."; return; }
+  $("startErr").textContent = "";
+  student = { name, cls };
+  startAttempt();
+});
+$("checkBtn").addEventListener("click", check);
+$("nextBtn").addEventListener("click", next);
+$("retryBtn").addEventListener("click", startAttempt);
+$("pdfBtn").addEventListener("click", downloadPdf);
+</script>
+</body>
+</html>
